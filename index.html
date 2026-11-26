@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SLT Shower Listicle Preview</title>
+<title>SLT Shower Presell Preview</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1D1D1D;--paper:#F4F3F1;--red:#D21C45;--line:rgba(29,29,29,.12);--muted:#5E5E5E}
@@ -42,12 +42,12 @@ code{font-size:13px;background:#F1EFEC;padding:1px 5px;border-radius:4px}
 <body>
 <div class="top">
   <div>
-    <h1>Smart Living and Technology: shower listicle</h1>
-    <p>The presell page that sits between the ad and the product pages. Desktop at 1440 and mobile at 390; scroll inside each frame. The headline changes by traffic source, so pick one to see its version. <a href="page.html" target="_blank" rel="noopener">Open the page full screen</a>.</p>
+    <h1>Smart Living and Technology: shower presell pages</h1>
+    <p>The presell page that sits between the ad and the product pages. Desktop at 1440 and mobile at 390; scroll inside each frame. Two pages: the 7-mistakes listicle (with a headline for each traffic source) and a standard-vs-complete comparison. Open them full screen: <a href="page.html" target="_blank" rel="noopener">listicle</a> · <a href="compare.html" target="_blank" rel="noopener">comparison</a>.</p>
   </div>
   <div class="controls">
     <div class="tabs" id="view"><button class="on" data-v="">Both</button><button data-v="d">Desktop</button><button data-v="m">Mobile</button></div>
-    <div class="tabs" id="ver"><span class="lbl">Version</span><button class="on" data-s="">Meta ad</button><button data-s="a">Google: rain + jets</button><button data-s="b">Google: luxury</button><button data-s="c">Google: LED</button><button data-s="d">Google: pressure</button></div>
+    <div class="tabs" id="ver"><span class="lbl">Version</span><button class="on" data-s="">Meta ad</button><button data-s="a">Google: rain + jets</button><button data-s="b">Google: luxury</button><button data-s="c">Google: LED</button><button data-s="d">Google: pressure</button><button data-p="compare.html">Comparison page</button></div>
   </div>
 </div>
 <div class="stage" id="stage">
@@ -80,6 +80,16 @@ code{font-size:13px;background:#F1EFEC;padding:1px 5px;border-radius:4px}
       <li>Google, "LED shower with Bluetooth": <code>page.html?s=c</code></li>
       <li>Google, "rain shower low pressure": <code>page.html?s=d</code></li>
       <li>Branded searches ("EDEN shower") go straight to the product page.</li>
+      <li>Comparison angle, standard shower vs complete system, for remodelers and new builds: <code>compare.html</code></li>
+    </ul>
+  </div>
+  <div>
+    <h2>The comparison page</h2>
+    <ul>
+      <li>For buyers mid-remodel who haven't decided between a standard shower and a complete system.</li>
+      <li>Explains what gets locked in at rough-in, then six side-by-side comparisons. The standard shower wins one, stated plainly.</li>
+      <li>"Keep standard if / plan complete if" lists, the plumber checklist, then the 7 systems from the biggest walk-in setup to the smallest.</li>
+      <li>Ad to pair it with: "Your plumber will rough in a standard valve unless you ask for something else. Here's what you'd be choosing between."</li>
     </ul>
   </div>
   <div>
@@ -104,7 +114,7 @@ document.querySelectorAll('#view button').forEach(b=>b.onclick=()=>{
 });
 document.querySelectorAll('#ver button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#ver button').forEach(x=>x.classList.toggle('on',x===b));
-  const src='page.html'+(b.dataset.s?'?s='+b.dataset.s:'');dfr.src=src;mfr.src=src;
+  const src=(b.dataset.p||'page.html')+(b.dataset.s?'?s='+b.dataset.s:'');dfr.src=src;mfr.src=src;
 });
 </script>
 </body>
