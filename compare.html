@@ -163,10 +163,118 @@ svg text { font-family: var(--f-body) }
   .score td:first-child { display: block; font: 800 17px var(--f-head); padding-top: 10px; white-space: normal } .score td:first-child::before { content: none }
   .tbl:has(.score) { border: 0 }
 }
+
+/* ---- visual system ---- */
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+:root { --ok: #1E7A46; --ok-tint: #EAF4EE; --no: #6E6E6E; --no-tint: #EFEDEA }
+.icons4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 2px }
+.icons4 div { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font: 600 13px/1.25 var(--f-head); color: var(--ink); padding: 12px 6px; background: var(--tint) }
+.icons4 .ic { width: 28px; height: 28px; color: var(--red) }
+@media (max-width: 520px) { .icons4 { grid-template-columns: repeat(2, 1fr) } }
+.mpill { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; background: #FBE7EC; color: var(--red); font: 800 13px/1 var(--f-head); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px 8px 8px }
+.mpill .ic { width: 16px; height: 16px; stroke-width: 2.6 }
+.opill { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; background: var(--no-tint); color: var(--ink); font: 800 13px/1 var(--f-head); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px }
+.opill.win { background: var(--ok-tint); color: var(--ok) }
+.vs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: relative }
+.vs2 figure { margin: 0; padding: 0; background: none; display: flex; flex-direction: column; gap: 0; min-width: 0 }
+.vs2 .ph { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--tint); max-width: 100% }
+.vs2 .ph img { width: 100%; height: 100%; object-fit: cover }
+.vs2 .badge { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px 6px 7px; font: 800 12px/1 var(--f-head); letter-spacing: .06em; text-transform: uppercase }
+.vs2 .badge .ic { width: 15px; height: 15px; stroke-width: 2.8 }
+.vs2 .std .badge { background: #fff; color: #444 }
+.vs2 .cmp .badge { background: var(--ok); color: #fff }
+.vs2 figcaption { display: flex; gap: 6px; align-items: flex-start; padding: 10px 10px 12px; font: 500 15px/1.35 var(--f-body); color: var(--ink); background: var(--no-tint) }
+.vs2 .cmp figcaption { background: var(--ok-tint) }
+.vs2 figcaption .ic { width: 18px; height: 18px; stroke-width: 2.6; margin-top: 1px }
+.vs2 .std figcaption .ic { color: var(--no) } .vs2 .cmp figcaption .ic { color: var(--ok) }
+.vs2 .vsdot { position: absolute; left: 50%; top: calc(50% - 30px); transform: translate(-50%, -50%); width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font: 800 14px var(--f-head); border: 3px solid #fff; z-index: 2 }
+.vs2.big .ph { aspect-ratio: 4 / 5 }
+.nofeat { aspect-ratio: 1 / 1; background: var(--no-tint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--no); font: 700 16px/1.3 var(--f-head); text-align: center; padding: 16px }
+.nofeat .ic { width: 44px; height: 44px; stroke-width: 1.4 }
+.shot { margin: 0; padding: 0; background: none; display: flex; flex-direction: column; gap: 8px }
+.shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tint) }
+.shot.sq img { aspect-ratio: 1 / 1 }
+.shot figcaption, .credit { font-size: 13.5px; color: var(--muted); line-height: 1.45 }
+.doit { display: flex; gap: 10px; align-items: flex-start; background: var(--ok-tint); border-left: 4px solid var(--ok); padding: 14px 16px; font-size: 17px; line-height: 1.5; color: var(--ink) }
+.doit .ic { color: var(--ok); width: 22px; height: 22px; stroke-width: 2.6; margin-top: 2px }
+.doit b { font-family: var(--f-head) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--rule); background: #fff; padding: 6px 10px; font: 600 13.5px/1.2 var(--f-head); color: var(--ink) }
+.chip .ic { width: 17px; height: 17px; color: var(--red) }
+.rows { border: 1px solid var(--rule) }
+.rows .hd { display: grid; grid-template-columns: 1fr 1fr }
+.rows .hd div { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font: 800 14px/1.2 var(--f-head); color: var(--ink) }
+.rows .hd img { width: 48px; height: 48px; object-fit: cover; flex: none }
+.rows .hd .c { background: var(--ok-tint) }
+.rows .r { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule) }
+.rows .lab { grid-column: 1 / -1; text-align: center; font: 700 11.5px/1 var(--f-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 8px 0 }
+.rows .s, .rows .c2 { display: flex; gap: 6px; align-items: flex-start; padding: 6px 12px 12px; font: 500 15.5px/1.35 var(--f-body) }
+.rows .s { color: var(--no) } .rows .c2 { color: var(--ink); background: var(--ok-tint) }
+.rows .s .ic, .rows .c2 .ic { width: 18px; height: 18px; stroke-width: 2.6; margin-top: 1px }
+.rows .c2 .ic { color: var(--ok) }
+.rows .s.win { color: var(--ink) } .rows .s.win .ic { color: var(--ok) }
+.rows .lab + .s, .rows .lab + .s + .c2 { padding-top: 8px }
+.tldr { font-size: 18px; color: var(--ink) } .tldr b { font-family: var(--f-head) }
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--rule) }
+.timeline div { padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.35; border-right: 1px solid var(--rule) }
+.timeline div:last-child { border-right: 0 }
+.timeline b { font: 800 15px var(--f-head); color: var(--ink) }
+.timeline .k { font: 700 11px/1 var(--f-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.timeline .go { background: var(--ok-tint) } .timeline .go .st { color: var(--ok) }
+.timeline .late { background: var(--no-tint) } .timeline .late .st { color: var(--red) }
+.timeline .st { display: flex; gap: 4px; align-items: center; font: 700 14px var(--f-head) }
+.timeline .st .ic { width: 16px; height: 16px; stroke-width: 2.8 }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.tiles div { background: var(--tint); padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.35 }
+.tiles .ic { width: 28px; height: 28px; color: var(--red) }
+.tiles b { font: 800 16px var(--f-head); color: var(--ink) }
+.tiles .blank { margin-top: 6px; border-bottom: 2px dotted #B9B6B2; padding-bottom: 2px; color: var(--muted); font-size: 13px }
+@media (max-width: 520px) { .tiles { grid-template-columns: 1fr } .tiles div { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 10px } .timeline { grid-template-columns: 1fr } .timeline div { border-right: 0; border-bottom: 1px solid var(--rule) } }
+.ticks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; font-size: 16.5px; line-height: 1.45 }
+.ticks .ic { width: 20px; height: 20px; stroke-width: 2.6; margin-top: 2px; color: var(--ok) }
+.ticks.no .ic { color: var(--no) }
+.box { width: 20px; height: 20px; border: 2px solid var(--ink); flex: none; margin-top: 3px }
+.checklist ol { list-style: none; padding: 0 }
+.checklist li { display: flex; gap: 12px; align-items: flex-start }
+.checklist li::marker { content: none }
+.sizes { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end }
+.sizes div { display: flex; flex-direction: column; align-items: center; gap: 6px; font: 600 13px/1.2 var(--f-head); color: var(--ink); text-align: center }
+.sizes span.p { display: block; border: 2px solid var(--ink); background: #fff }
+.sizes .w span.p { border-color: var(--red) }
+.concede-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.concede-list div { border: 1px solid var(--rule); padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.4 }
+.concede-list .ic { width: 28px; height: 28px; color: var(--ink) }
+@media (max-width: 520px) { .concede-list { grid-template-columns: 1fr } .concede-list div { flex-direction: row; align-items: center; gap: 12px } }
+.item h2 { margin-top: 2px }
+article.item { gap: 14px }
+.photo-credits { font-size: 12.5px; color: var(--muted); line-height: 1.5 }
+.photo-credits a { color: var(--muted) }
 </style>
 </head>
 <body>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M3 4.5h18M6.5 8.5v3M10 8.5v6M14 8.5v4M17.5 8.5v6"/></symbol>
+<symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 4.5a2 2 0 1 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M12 9v6.5"/></symbol>
+<symbol id="i-jets" viewBox="0 0 24 24"><rect x="3.5" y="4" width="5" height="5" rx="1"/><rect x="3.5" y="15" width="5" height="5" rx="1"/><path d="M11 5l8-1.5M11 6.5h8M11 8l8 1.5M11 16l8-1.5M11 17.5h8M11 19l8 1.5"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><rect x="6" y="2.5" width="5" height="8" rx="1.5"/><path d="M8.5 10.5v4.5a4.5 4.5 0 0 0 9 0V6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+<symbol id="i-tank" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="17" rx="3"/><path d="M10 21.5h4M12 7v5"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 13l4.5-4.5M8 18h8"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 14h6l-1 7.5 8-11.5h-6z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6.2c0 5-3.5 8.3-8 9.8-4.5-1.5-8-4.8-8-9.8V5.5z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11.5v9.5H2.5zM14 9.5h4l3.5 3.5v3H14"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3 8h9v8h9M3 5v6M21 13v6"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h1.5"/></symbol>
+<symbol id="i-size" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M7.5 16.5l9-9M12.5 7.5h4v4"/></symbol>
+<symbol id="i-valve" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V9"/></symbol>
+</svg>
 <header class="mast"><div class="col">
   <img src="img/slt-logo.jpg" alt="Smart Living and Technology">
   <span class="adlabel">Advertisement</span>
@@ -179,121 +287,136 @@ svg text { font-family: var(--f-body) }
     <p class="byline">Published by Smart Living and Technology, which sells complete shower systems · Updated November 2026</p>
   </div>
 
-  <figure class="heroimg"><img src="img/hero.jpg" alt="A walk-in shower with water falling from a gold ceiling rain panel, body jets and a hand shower" fetchpriority="high"></figure>
+  <div class="vs2 big">
+      <figure class="std"><div class="ph"><img src="img/std-bath.jpg" alt="A standard bathroom with a single showerhead on a wall arm over a tub" loading="lazy"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Standard shower</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>One head, one valve, one spray.</span></figcaption></figure>
+      <figure class="cmp"><div class="ph"><img src="img/hero.jpg" alt="A walk-in shower with a ceiling rain panel, body jets and a hand shower" loading="lazy"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete system</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Rain panel, jets, hand shower, held temperature.</span></figcaption></figure>
+      <span class="vsdot" aria-hidden="true">VS</span>
+    </div>
+  <div class="cta-row"><a class="btn" href="#systems">See the 7 systems</a><a class="textlink" href="#c1">Or compare them first</a></div>
 
   <div class="prose">
     <p class="first">The walls are open, the tile is picked out, and your plumber asks which valve to rough in. Say "standard" and you'll get what most bathrooms have: a single-handle valve and one showerhead on a wall arm.</p>
-    <p>That's a perfectly good shower. It's also the one choice in the project you can't easily change later, because everything a complete shower system needs goes inside the wall and ceiling before the tile does.</p>
-    <p>Below are the two side by side, including where the standard shower comes out ahead. If you're still unsure at the end, call us on <b>1-855-585-7483</b> and we'll talk it through with you or your plumber.</p>
+    <p>That's a perfectly good shower. It's also the one choice in the project you can't easily change later. Below are the two side by side, including where the standard shower comes out ahead.</p>
+    <p class="helpline">Still unsure at the end? Call <b>1-855-585-7483</b> and we'll talk it through with you or your plumber.</p>
   </div>
 
   <section class="block">
     <span class="label-sm">At a glance</span>
-    <div class="tbl"><table class="score">
-      <thead><tr><th></th><th>Standard shower</th><th>Complete shower system</th></tr></thead>
-      <tbody>
-        <tr><td data-l="">Water coverage</td><td data-l="Standard">One head on a wall arm, angled at you</td><td data-l="Complete" class="win">A ceiling rain panel over your whole body, plus a hand shower</td></tr>
-        <tr><td data-l="">Temperature</td><td data-l="Standard">Turn the handle until it feels right, each time</td><td data-l="Complete" class="win">Set once and held by a thermostatic valve</td></tr>
-        <tr><td data-l="">Jets, lights and music</td><td data-l="Standard">None</td><td data-l="Complete" class="win">Body jets, and on most systems LED lighting and Bluetooth speakers</td></tr>
-        <tr><td data-l="">What rough-in involves</td><td data-l="Standard" class="win">One valve and one supply line</td><td data-l="Complete">A ceiling supply, lines for the jets and hand shower, and power for the lights</td></tr>
-        <tr><td data-l="">Water heater and repairs</td><td data-l="Standard" class="win">Any tank keeps up; parts at every hardware store</td><td data-l="Complete">More hot water when outlets run together; parts from the seller</td></tr>
-      </tbody>
-    </table></div>
+    <div class="rows"><div class="hd"><div><img src="img/std-bath.jpg" alt="">Standard shower</div><div class="c"><img src="img/hero.jpg" alt="">Complete system</div></div>
+<div class="r"><span class="lab">Water coverage</span><span class="s"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>One head, angled at you</span></span><span class="c2"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Rain panel over your whole body, plus a hand shower</span></span></div>
+<div class="r"><span class="lab">Temperature</span><span class="s"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Turn the handle each time</span></span><span class="c2"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Set once, held by a thermostatic valve</span></span></div>
+<div class="r"><span class="lab">Jets, lights and music</span><span class="s"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>None</span></span><span class="c2"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Body jets; LED and Bluetooth on most</span></span></div>
+<div class="r"><span class="lab">What rough-in involves</span><span class="s win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>One valve, one supply line</span></span><span class="c2" style="background:#fff;color:var(--no)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Ceiling supply, jet lines and power</span></span></div>
+<div class="r"><span class="lab">Water heater and repairs</span><span class="s win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Any tank keeps up; parts at every hardware store</span></span><span class="c2" style="background:#fff;color:var(--no)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>More hot water with outlets together; parts from the seller</span></span></div>
+</div>
     <p class="tldr"><b>In short:</b> a standard shower asks less of your plumbing. A complete system gives you the resort shower, as long as you plan it before rough-in.</p>
-    <a class="textlink" href="#systems">Already decided? See the 7 complete systems</a>
+    <a class="anchor" href="#systems">Already decided? See the 7 complete systems</a>
   </section>
 
   <article class="item" id="timing">
-    <span class="num">Why the timing matters</span>
+    <span class="opill">Why the timing matters</span>
+    <figure class="shot"><img src="img/roughin.jpg" alt="A bathroom mid-remodel with plumbing roughed in and no tile yet" loading="lazy"></figure>
+    <div class="timeline" role="list">
+      <div role="listitem"><span class="k">Step 1</span><b>Demo</b><span>Old shower out, walls open</span></div>
+      <div role="listitem" class="go"><span class="k">Step 2</span><b>Rough-in</b><span class="st"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Order before this</span><span>Valve and supply lines go in</span></div>
+      <div role="listitem" class="late"><span class="k">Step 3</span><b>Tile</b><span class="st"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Too late</span><span>Changing now means opening the wall</span></div>
+    </div>
     <h2>What gets locked in at rough-in</h2>
-    <p>At rough-in, your plumber fixes four things inside the walls and ceiling, and each one decides which shower you can have:</p>
-    <ul class="specs">
-      <li><b>The valve body.</b> A standard valve feeds one or two outlets. A complete system's thermostatic valve feeds four to seven: the rain panel, its other modes, the jets and the hand shower.</li>
-      <li><b>The supply lines.</b> A ceiling panel needs a line run up through the ceiling, and each set of jets needs its own.</li>
-      <li><b>The panel's position.</b> The ceiling needs framing or blocking to hold a panel 16 to 36 inches across.</li>
-      <li><b>Power.</b> The panel's lights and speakers need it, so your electrician plans for it at the same time.</li>
-    </ul>
-    <p>Once the tile is up, changing any of these means opening the wall again. So the comparison below is really a decision about this week's plumbing visit.</p>
+    <div class="concede-list" style="grid-template-columns:repeat(2,1fr)">
+      <div><svg class="ic" aria-hidden="true"><use href="#i-valve"/></svg><span><b>The valve body.</b> Standard feeds one or two outlets; a complete system's valve feeds four to seven.</span></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-pipe"/></svg><span><b>Supply lines.</b> One up through the ceiling for the panel, more for the jets.</span></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-size"/></svg><span><b>The panel's position.</b> Framing or blocking for a panel 16 to 36 inches across.</span></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span><b>Power.</b> For the panel's lights and speakers.</span></div>
+    </div>
   </article>
 
   <article class="item" id="c1">
-    <span class="num">Comparison 1 · Complete system wins</span>
-    <h2>If you want water over your whole body</h2>
-    <div class="duo">
-      <div><span class="side">Standard shower</span><p>One head on a wall arm, angled toward you. The water lands on your face and chest and mostly misses your back.</p></div>
-      <div class="pick"><span class="side">Complete shower system</span><p>A rain panel in the ceiling drops water straight down over your head, shoulders and back at once. Most panels switch between rain and waterfall, some add mist and a water column, and a hand shower sits beside it for days you'd rather keep your hair dry.</p></div>
+    <span class="opill win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete system wins</span>
+    <div class="vs2">
+      <figure class="std"><div class="ph"><img src="img/std-head.jpg" alt="A standard chrome showerhead on a wall arm" loading="lazy"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Standard</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Angled at you. Misses your back.</span></figcaption></figure>
+      <figure class="cmp"><div class="ph"><img src="img/hero.jpg" alt="A ceiling rain panel with water falling straight down" loading="lazy"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Over your head, shoulders and back at once.</span></figcaption></figure>
+      <span class="vsdot" aria-hidden="true">VS</span>
     </div>
-    <p>This is what you notice in the first ten seconds, and it's why a resort shower feels the way it does.</p>
+    <h2>If you want water over your whole body</h2>
+    <p>Most panels switch between rain and waterfall, some add mist and a water column, and a hand shower sits beside it for days you'd rather keep your hair dry.</p>
     <a class="anchor" href="#systems">See the 7 systems</a>
   </article>
 
   <article class="item" id="c2">
-    <span class="num">Comparison 2 · Complete system wins</span>
-    <h2>If you want the same temperature every time</h2>
-    <div class="duo">
-      <div><span class="side">Standard shower</span><p>A single-handle pressure-balancing valve. It guards against sudden hot or cold swings, and you turn the handle until it feels right every morning.</p></div>
-      <div class="pick"><span class="side">Complete shower system</span><p>A thermostatic valve. You set a temperature once and it holds there, even when someone runs the dishwasher. Some show the water temperature on a display powered by the water flow, and two-person systems give each side its own valve.</p></div>
+    <span class="opill win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete system wins</span>
+    <div class="vs2">
+      <figure class="std"><div class="ph"><img src="img/std-valve.jpg" alt="A single-knob standard shower valve" loading="lazy"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Standard</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Turn and test it every morning.</span></figcaption></figure>
+      <figure class="cmp"><div class="ph"><img src="img/valve-digital.jpg" alt="A digital thermostatic valve showing the water temperature" loading="lazy"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Set it once and it holds.</span></figcaption></figure>
+      <span class="vsdot" aria-hidden="true">VS</span>
     </div>
+    <h2>If you want the same temperature every time</h2>
+    <p>A pressure-balancing valve guards against sudden swings. A thermostatic valve goes further and holds your exact setting, even when the dishwasher runs. Two-person systems give each side its own valve.</p>
     <a class="anchor" href="#systems">See the 7 systems</a>
   </article>
 
   <article class="item" id="c3">
-    <span class="num">Comparison 3 · Complete system wins</span>
-    <h2>If the shower is where you unwind</h2>
-    <div class="duo">
-      <div><span class="side">Standard shower</span><p>No jets. Adding them later is a separate plumbing project.</p></div>
-      <div class="pick"><span class="side">Complete shower system</span><p>Three or six body jets set into the wall at back and shoulder height, running through the same valve as everything else. Three suit a narrower shower; six give you a row on each side of a walk-in.</p></div>
+    <span class="opill win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete system wins</span>
+    <div class="vs2">
+      <figure class="std"><div class="ph" style="aspect-ratio:auto"><div class="nofeat"><svg class="ic" aria-hidden="true"><use href="#i-jets"/></svg><span>No body jets</span></div><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Standard</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>No jets. Adding them later is a separate job.</span></figcaption></figure>
+      <figure class="cmp"><div class="ph"><img src="img/jets-hand.jpg" alt="An adjustable body jet and a hand shower" loading="lazy"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>3 or 6 adjustable jets at shoulder height.</span></figcaption></figure>
+      <span class="vsdot" aria-hidden="true">VS</span>
     </div>
+    <h2>If the shower is where you unwind</h2>
+    <p>Three jets suit a narrower shower; six give you a row on each side of a walk-in. They run through the same valve as everything else.</p>
     <a class="anchor" href="#systems">See the 7 systems</a>
   </article>
 
   <article class="item concede" id="c4">
-    <span class="num">Comparison 4 · Standard shower wins</span>
+    <span class="opill">Standard shower wins</span>
     <h2>Where a standard shower is the better choice</h2>
-    <div class="duo">
-      <div class="pick"><span class="side">Standard shower</span><p>It's a routine job for any plumber. It needs one supply line and any water heater keeps up, since US law caps a showerhead at 2.5 gallons a minute. Cartridges and heads are on the shelf at every hardware store.</p></div>
-      <div><span class="side">Complete shower system</span><p>More lines to run, power for the panel, and more hot water when several outlets run together. Owners on remodeling forums report emptying a 50-gallon tank in 10 to 20 minutes with everything on. Replacement parts come from the seller.</p></div>
+    <div class="concede-list">
+      <div><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><span><b>Simpler install.</b> A routine job for any plumber: one valve, one supply line.</span></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-tank"/></svg><span><b>Any water heater keeps up.</b> US law caps a showerhead at 2.5 gallons a minute.</span></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span><b>Parts anywhere.</b> Cartridges and heads at every hardware store.</span></div>
     </div>
-    <p>For a guest bath, a rental, a home with low water pressure, or a project where the plumber's date is days away, a standard shower is the sensible pick. If you go complete, check your pressure with a $10 gauge on an outside tap, ask your plumber about a 3/4-inch supply, and on a standard tank run the rain panel or the jets one at a time.</p>
+    <p>A complete system needs more lines, power for the panel and more hot water when outlets run together; owners on remodeling forums report emptying a 50-gallon tank in 10 to 20 minutes with everything on. For a guest bath, a rental, low water pressure or a plumber's date days away, standard is the sensible pick.</p>
   </article>
 
   <article class="item" id="c5">
-    <span class="num">Comparison 5 · Complete system wins</span>
-    <h2>If you want the lights low and music on</h2>
-    <div class="duo">
-      <div><span class="side">Standard shower</span><p>Lit by the bathroom lights, and the music comes from your phone on the counter.</p></div>
-      <div class="pick"><span class="side">Complete shower system</span><p>On most systems, LED lighting built into the rain panel, with a remote and up to 64 colors, and two Bluetooth speakers in the panel itself.</p></div>
+    <span class="opill win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete system wins</span>
+    <div class="vs2">
+      <figure class="std"><div class="ph" style="aspect-ratio:auto"><div class="nofeat"><svg class="ic" aria-hidden="true"><use href="#i-light"/></svg><span>No lights or speakers</span></div><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Standard</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Bathroom lights, and your phone on the counter.</span></figcaption></figure>
+      <figure class="cmp"><div class="ph"><img src="img/music.jpg" alt="A rain panel with LED lighting and a phone playing music over Bluetooth" loading="lazy"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>LED in the panel and two Bluetooth speakers.</span></figcaption></figure>
+      <span class="vsdot" aria-hidden="true">VS</span>
     </div>
+    <h2>If you want the lights low and music on</h2>
+    <p>On most systems the LED lighting has a remote and up to 64 colors, and the speakers are built into the panel itself.</p>
     <a class="anchor" href="#systems">See the 7 systems</a>
   </article>
 
   <article class="item" id="c6">
-    <span class="num">Comparison 6 · Complete system wins</span>
-    <h2>If you want every part to match</h2>
-    <div class="duo">
-      <div><span class="side">Standard shower</span><p>The valve, the trim and the head. A hand shower, jets or a bigger head are separate purchases, matched by finish yourself.</p></div>
-      <div class="pick"><span class="side">Complete shower system</span><p>The rain panel, the valve and its rough-in valve, the hand shower, the jets where included, and the lights and speakers, in one finish from one order.</p></div>
+    <span class="opill win"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete system wins</span>
+    <div class="vs2">
+      <figure class="std"><div class="ph" style="aspect-ratio:auto"><div class="nofeat"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span>Bought piece by piece</span></div><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Standard</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Valve, trim and head; extras bought and matched by you.</span></figcaption></figure>
+      <figure class="cmp"><div class="ph"><img src="img/in-the-box.jpg" alt="Every part of a complete shower system laid out: panel, jets, hand shower, valve, remote and power supply" loading="lazy"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Complete</span></div><figcaption><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Every part in one finish, from one order.</span></figcaption></figure>
+      <span class="vsdot" aria-hidden="true">VS</span>
     </div>
+    <h2>If you want every part to match</h2>
     <blockquote>"Expedited the shipment with no cost to us to make our deadline for plumbing inspection."<cite>Verified buyer, on ordering a complete system during a remodel</cite></blockquote>
   </article>
 
   <section class="who" id="fit">
     <div class="who-col">
       <h3>Keep a standard shower if</h3>
-      <ul>
-        <li>It's a guest bath or a rental</li>
-        <li>Your water pressure is low and can't be improved</li>
-        <li>Your water heater is small and won't be upgraded</li>
-        <li>Your plumber's rough-in date is too close for an order to arrive first</li>
+      <ul class="ticks no">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>It's a guest bath or a rental</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Your water pressure is low and can't be improved</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Your water heater is small and won't be upgraded</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Your plumber's rough-in date is too close for an order to arrive</span></li>
       </ul>
     </div>
     <div class="who-col go">
       <h3>Plan a complete system if</h3>
-      <ul>
-        <li>It's the master bath and you're remodeling or building</li>
-        <li>Two people share the shower and like different temperatures</li>
-        <li>The shower is where you unwind after work</li>
-        <li>You've stood under a resort shower and want it every morning</li>
+      <ul class="ticks">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>It's the master bath and you're remodeling or building</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Two people share the shower and like different temperatures</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>The shower is where you unwind after work</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>You've stood under a resort shower and want it every morning</span></li>
       </ul>
     </div>
   </section>
@@ -302,15 +425,16 @@ svg text { font-family: var(--f-body) }
     <span class="label-sm">If you're going complete</span>
     <h2>Take this to your plumber</h2>
     <ol>
-      <li>A ceiling panel sized to your shower, or a wall-arm head if the ceiling stays closed</li>
-      <li>A thermostatic valve with a function for every outlet, rough-in valve included</li>
-      <li>Supply lines for the panel, the jets and the hand shower</li>
-      <li>Your water pressure, the system's flow figures and a 3/4-inch supply</li>
-      <li>A water heater sized for the outlets you'll run together</li>
-      <li>Power for the panel's lights and speakers</li>
-      <li>The order placed and the spec sheet with your plumber before rough-in</li>
+      <li><span class="box" aria-hidden="true"></span><span>A ceiling panel sized to your shower, or a wall-arm head if the ceiling stays closed</span></li>
+      <li><span class="box" aria-hidden="true"></span><span>Two or more water modes, plus a hand shower on a slide bar</span></li>
+      <li><span class="box" aria-hidden="true"></span><span>Adjustable body jets: 3 for a narrow shower, 6 for a walk-in</span></li>
+      <li><span class="box" aria-hidden="true"></span><span>A thermostatic valve with a function for every outlet, rough-in valve included</span></li>
+      <li><span class="box" aria-hidden="true"></span><span>Your water pressure, the system's flow figures, a 3/4-inch supply and enough hot water</span></li>
+      <li><span class="box" aria-hidden="true"></span><span>Power planned for the panel's lights and speakers</span></li>
+      <li><span class="box" aria-hidden="true"></span><span>The order placed and the spec sheet with your plumber before rough-in</span></li>
     </ol>
   </section>
+
 
   <section class="products-head" id="systems">
     <span class="label-sm">If you're going complete</span>
@@ -338,6 +462,7 @@ svg text { font-family: var(--f-body) }
     <div class="photo"><img src="img/multnomah.jpg" alt="Multnomah dual showerhead ceiling shower system" loading="lazy"></div>
     <div class="body">
       <div class="top"><span class="tag">Two people, one shower</span><h3>Multnomah 36"</h3><p class="for">For a large walk-in shower shared by two people.</p></div>
+      <div class="chips"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-rain"/></svg>3 showerheads</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-jets"/></svg>6 body jets</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-valve"/></svg>2 valves</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>LED + Bluetooth</span></div>
       <div class="avail">
         <div class="row"><span class="k">Finishes</span><span>Black, brushed gold, chrome, brushed nickel</span></div>
         <div class="row"><span class="k">Availability</span><span class="ok">In stock · ships free from Arizona</span></div>
@@ -373,6 +498,7 @@ svg text { font-family: var(--f-body) }
     <div class="photo"><img src="img/eden.jpg" alt="EDEN 36-inch ceiling shower system in brushed gold" loading="lazy"></div>
     <div class="body">
       <div class="top"><span class="tag">Best seller · walk-in showers</span><h3>EDEN 36"</h3><p class="for">The full resort shower in one system.</p></div>
+      <div class="chips"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-rain"/></svg>4 water modes</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-jets"/></svg>3 or 6 jets</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-thermo"/></svg>Thermostatic</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>LED + Bluetooth</span></div>
       <div class="avail">
         <div class="row"><span class="k">Finishes</span><span>Brushed gold, black, chrome, brushed nickel</span></div>
         <div class="row"><span class="k">Availability</span><span class="ok">In stock · brushed nickel ships in 2 to 3 days</span></div>
@@ -406,6 +532,7 @@ svg text { font-family: var(--f-body) }
     <div class="photo"><img src="img/sydney.jpg" alt="Sydney 36-inch ceiling shower system with wall showerhead" loading="lazy"></div>
     <div class="body">
       <div class="top"><span class="tag">Rain panel plus a wall head</span><h3>Sydney 36"</h3><p class="for">Rain on slow mornings, a regular shower on busy ones.</p></div>
+      <div class="chips"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-rain"/></svg>Panel + wall head</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-jets"/></svg>6 body jets</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-thermo"/></svg>Thermostatic</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>LED + Bluetooth</span></div>
       <div class="avail">
         <div class="row"><span class="k">Finishes</span><span>Brushed gold, black, chrome, brushed nickel</span></div>
         <div class="row"><span class="k">Availability</span><span class="ok">In stock · ships free from Arizona</span></div>
@@ -436,6 +563,7 @@ svg text { font-family: var(--f-body) }
     <div class="photo"><img src="img/safari.jpg" alt="SAFARI 36 by 16 inch ceiling shower system with digital display valve" loading="lazy"></div>
     <div class="body">
       <div class="top"><span class="tag">Exact temperature</span><h3>SAFARI 36 x 16"</h3><p class="for">For a modern bathroom and anyone who wants to see the temperature.</p></div>
+      <div class="chips"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-rain"/></svg>4 water modes</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-thermo"/></svg>Digital display</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-jets"/></svg>3 or 6 jets</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>LED + Bluetooth</span></div>
       <div class="avail">
         <div class="row"><span class="k">Finishes</span><span>Brushed gold, black, chrome, brushed nickel</span></div>
         <div class="row"><span class="k">Availability</span><span class="ok">In stock · ships free from Arizona</span></div>
@@ -470,6 +598,7 @@ svg text { font-family: var(--f-body) }
     <div class="photo"><img src="img/favor.jpg" alt="FAVOR 23-inch ceiling shower system" loading="lazy"></div>
     <div class="body">
       <div class="top"><span class="tag">Standard showers · rose gold</span><h3>FAVOR 23"</h3><p class="for">The full feature set in a panel sized for a standard shower.</p></div>
+      <div class="chips"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-size"/></svg>23 x 15 in</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-jets"/></svg>6 body jets</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Rose gold option</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>LED + Bluetooth</span></div>
       <div class="avail">
         <div class="row"><span class="k">Finishes</span><span>Brushed gold, rose gold, black, chrome, brushed nickel</span></div>
         <div class="row"><span class="k">Availability</span><span class="ok">In stock · ships free from Arizona</span></div>
@@ -502,6 +631,7 @@ svg text { font-family: var(--f-body) }
     <div class="photo"><img src="img/sahara.jpg" alt="SAHARA 16-inch LED ceiling shower system in black with body jets" loading="lazy"></div>
     <div class="body">
       <div class="top"><span class="tag">Smallest panel</span><h3>SAHARA 16"</h3><p class="for">Jets and a wall head for a shower too narrow for a big panel.</p></div>
+      <div class="chips"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-size"/></svg>16 in panel</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-jets"/></svg>6 body jets</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-thermo"/></svg>Temp display</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>LED + Bluetooth</span></div>
       <div class="avail">
         <div class="row"><span class="k">Finishes</span><span>Black, brushed gold, brushed nickel</span></div>
         <div class="row"><span class="k">Availability</span><span class="ok">In stock · ships free from Arizona</span></div>
@@ -533,6 +663,7 @@ svg text { font-family: var(--f-body) }
     <div class="photo"><img src="img/myst.jpg" alt="MYST 20-inch ring rain shower on a wall arm in brushed gold" loading="lazy"></div>
     <div class="body">
       <div class="top"><span class="tag">No ceiling work</span><h3>MYST 20"</h3><p class="for">The rain shower look when the ceiling stays closed.</p></div>
+      <div class="chips"><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-pipe"/></svg>Wall arm</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg>Hand shower</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Anti-scald</span><span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>No jets or LED</span></div>
       <div class="avail">
         <div class="row"><span class="k">Finishes</span><span>Brushed gold, black</span></div>
         <div class="row"><span class="k">Availability</span><span class="ok">In stock · ships free from Arizona</span></div>
@@ -596,6 +727,7 @@ svg text { font-family: var(--f-body) }
   <footer class="site">
     <span>Advertisement. Smart Living and Technology · 9831 S 51st St, Suite C101, Phoenix, AZ</span>
     <span>support@smartlivingandtechnology.com · 1-855-585-7483</span>
+    <p class="photo-credits">Stock photos, cropped: <a href="https://www.flickr.com/photos/32959686@N00/44588780">"shower-head"</a> by Spring Dew; <a href="https://www.flickr.com/photos/38869431@N00/463545370">"Bathroom... 98.9% near done"</a> and <a href="https://www.flickr.com/photos/38869431@N00/3765619196">"Rough plumbing in"</a> by juhansonin; <a href="https://www.flickr.com/photos/31442518@N08/3284457789">"Shower faucet"</a> by don.wing45; <a href="https://www.flickr.com/photos/91994044@N00/26351223272">"Water pressure gauge"</a> by quinet. All <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Product photos: Smart Living and Technology.</p>
   </footer>
 
 </main>
